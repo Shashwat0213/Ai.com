@@ -114,9 +114,9 @@ function scheduleReminder(r) {
   const delay = new Date(r.date).getTime() - Date.now();
   if (delay <= 0 || delay > 2147483647) return;
   setTimeout(async () => {
-    if (Notification.permission === "granted") {
+    if ("Notification" in window && Notification.permission === "granted") {
       const reg = await navigator.serviceWorker?.getRegistration();
-      if (reg) reg.showNotification("NOVA reminder", { body: r.title, icon: "/icons/icon-192.png", tag: r.id, vibrate: [100, 60, 100] });
+      if (reg) reg.showNotification("NOVA reminder", { body: r.title, icon: "./icons/icon-192.png", tag: r.id, vibrate: [100, 60, 100] });
       else new Notification("NOVA reminder", { body: r.title });
     }
     toast(r.title);
@@ -247,15 +247,14 @@ async function init() {
   bind();
  
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
  
   const params = new URLSearchParams(location.search);
-  if (params.get("google") === "connected") { toast("Google Workspace connected."); history.replaceState({}, "", "/"); }
+  if (params.get("google") === "connected") { toast("Google Workspace connected."); history.replaceState({}, "", "./"); }
+  if (params.get("voice") === "1") { setTimeout(() => voice.toggle(), 600); history.replaceState({}, "", "./"); }
  
   refreshGoogle();
   const h = await api.health();
   if (!h.ok) toast("Server offline: local mode active.");
 }
- 
-init();
