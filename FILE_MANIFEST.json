@@ -1,0 +1,232 @@
+[
+  {
+    "file": "public/index.html",
+    "language": "html",
+    "lines": 238,
+    "segments": [
+      "public__index_html_part_01.txt",
+      "public__index_html_part_02.txt",
+      "public__index_html_part_03.txt",
+      "public__index_html_part_04.txt"
+    ]
+  },
+  {
+    "file": "public/css/styles.css",
+    "language": "css",
+    "lines": 302,
+    "segments": [
+      "public__css__styles_css_part_01.txt",
+      "public__css__styles_css_part_02.txt",
+      "public__css__styles_css_part_03.txt",
+      "public__css__styles_css_part_04.txt",
+      "public__css__styles_css_part_05.txt"
+    ]
+  },
+  {
+    "file": "public/js/config.js",
+    "language": "javascript",
+    "lines": 18,
+    "segments": [
+      "public__js__config_js_part_01.txt"
+    ]
+  },
+  {
+    "file": "public/js/store.js",
+    "language": "javascript",
+    "lines": 67,
+    "segments": [
+      "public__js__store_js_part_01.txt"
+    ]
+  },
+  {
+    "file": "public/js/ui.js",
+    "language": "javascript",
+    "lines": 127,
+    "segments": [
+      "public__js__ui_js_part_01.txt",
+      "public__js__ui_js_part_02.txt"
+    ]
+  },
+  {
+    "file": "public/js/api.js",
+    "language": "javascript",
+    "lines": 74,
+    "segments": [
+      "public__js__api_js_part_01.txt"
+    ]
+  },
+  {
+    "file": "public/js/voice.js",
+    "language": "javascript",
+    "lines": 94,
+    "segments": [
+      "public__js__voice_js_part_01.txt",
+      "public__js__voice_js_part_02.txt"
+    ]
+  },
+  {
+    "file": "public/js/app.js",
+    "language": "javascript",
+    "lines": 261,
+    "segments": [
+      "public__js__app_js_part_01.txt",
+      "public__js__app_js_part_02.txt",
+      "public__js__app_js_part_03.txt",
+      "public__js__app_js_part_04.txt"
+    ]
+  },
+  {
+    "file": "public/manifest.webmanifest",
+    "language": "json",
+    "lines": 19,
+    "segments": [
+      "public__manifest_webmanifest_part_01.txt"
+    ]
+  },
+  {
+    "file": "public/sw.js",
+    "language": "javascript",
+    "lines": 39,
+    "segments": [
+      "public__sw_js_part_01.txt"
+    ]
+  },
+  {
+    "file": "server/index.js",
+    "language": "javascript",
+    "lines": 56,
+    "segments": [
+      "server__index_js_part_01.txt"
+    ]
+  },
+  {
+    "file": "server/middleware/rateLimit.js",
+    "language": "javascript",
+    "lines": 14,
+    "segments": [
+      "server__middleware__rateLimit_js_part_01.txt"
+    ]
+  },
+  {
+    "file": "server/services/ai.js",
+    "language": "javascript",
+    "lines": 64,
+    "segments": [
+      "server__services__ai_js_part_01.txt"
+    ]
+  },
+  {
+    "file": "server/services/search.js",
+    "language": "javascript",
+    "lines": 21,
+    "segments": [
+      "server__services__search_js_part_01.txt"
+    ]
+  },
+  {
+    "file": "server/services/elevenlabs.js",
+    "language": "javascript",
+    "lines": 20,
+    "segments": [
+      "server__services__elevenlabs_js_part_01.txt"
+    ]
+  },
+  {
+    "file": "server/services/google.js",
+    "language": "javascript",
+    "lines": 92,
+    "segments": [
+      "server__services__google_js_part_01.txt",
+      "server__services__google_js_part_02.txt"
+    ]
+  },
+  {
+    "file": "server/routes/chat.js",
+    "language": "javascript",
+    "lines": 58,
+    "segments": [
+      "server__routes__chat_js_part_01.txt"
+    ]
+  },
+  {
+    "file": "server/routes/research.js",
+    "language": "javascript",
+    "lines": 19,
+    "segments": [
+      "server__routes__research_js_part_01.txt"
+    ]
+  },
+  {
+    "file": "server/routes/voice.js",
+    "language": "javascript",
+    "lines": 16,
+    "segments": [
+      "server__routes__voice_js_part_01.txt"
+    ]
+  },
+  {
+    "file": "server/routes/files.js",
+    "language": "javascript",
+    "lines": 34,
+    "segments": [
+      "server__routes__files_js_part_01.txt"
+    ]
+  },
+  {
+    "file": "server/routes/google.js",
+    "language": "javascript",
+    "lines": 47,
+    "segments": [
+      "server__routes__google_js_part_01.txt"
+    ]
+  },
+  {
+    "file": ".env.example",
+    "language": "bash",
+    "lines": 28,
+    "segments": [
+      "_env_example_part_01.txt"
+    ]
+  },
+  {
+    "file": "package.json",
+    "language": "json",
+    "lines": 24,
+    "segments": [
+      "package_json_part_01.txt"
+    ]
+  },
+  {
+    "file": "api/index.js",
+    "language": "text",
+    "lines": 3,
+    "segments": [
+      "api__index_js_part_01.txt"
+    ]
+  },
+  {
+    "file": "vercel.json",
+    "language": "json",
+    "lines": 23,
+    "segments": [
+      "vercel_json_part_01.txt"
+    ]
+  },
+  {
+    "file": "README.md",
+    "language": "markdown",
+    "lines": 81,
+    "segments": [
+      "README_md_part_01.txt",
+      "README_md_part_02.txt"
+    ]
+  },
+  {
+    "file": ".gitignore",
+    "language": "text",
+    "lines": 5,
+    "segments": [
+      "gitignore_part_01.txt"
+    ]
+  }
+]

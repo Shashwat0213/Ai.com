@@ -1,0 +1,17 @@
+    return `Event "${title}" created.`;
+  },
+ 
+  async remove(tokens, { id }) {
+    const c = google.calendar({ version: "v3", auth: clientFor(tokens) });
+    await c.events.delete({ calendarId: "primary", eventId: id });
+    return "Event deleted.";
+  }
+};
+ 
+export const drive = {
+  async search(tokens, query, max = 8) {
+    const d = google.drive({ version: "v3", auth: clientFor(tokens) });
+    const { data } = await d.files.list({ q: `name contains '${query.replace(/'/g, "")}' and trashed = false`, pageSize: max, fields: "files(id,name,mimeType,modifiedTime,webViewLink)" });
+    return data.files || [];
+  }
+};

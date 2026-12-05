@@ -1,0 +1,75 @@
+    const data = await api.analyseFiles(files);
+    hideTyping();
+    store.addMessage("ai", data.reply);
+  } catch {
+    hideTyping();
+    store.addMessage("ai", "File analysis server se connect nahi ho paya. Server aur GROQ_API_KEY check karein.");
+  }
+  renderMessages(store.messages);
+  setState("Ready");
+}
+ 
+/* ---------- Google ---------- */
+async function refreshGoogle() {
+  try {
+    const s = await api.googleStatus();
+    store.saveGoogle({ connected: s.connected, email: s.email || "" });
+  } catch { store.saveGoogle({ connected: false }); }
+  const el = $("#googleStatus");
+  el.textContent = store.google.connected ? `Google: ${store.google.email}` : "Google: not connected";
+  el.classList.toggle("on", store.google.connected);
+  $("#googleConnect").textContent = store.google.connected ? "Connected" : "Connect";
+}
+ 
+/* ---------- Wiring ---------- */
+function bind() {
+  $("#sendButton").addEventListener("click", () => sendMessage());
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
+  input.addEventListener("input", () => { input.style.height = "42px"; input.style.height = `${Math.min(input.scrollHeight, 120)}px`; });
+ 
+  $("#clearChat").addEventListener("click", () => { store.clearMessages(); renderMessages(store.messages); toast("Conversation cleared."); });
+  $("#focusChat").addEventListener("click", () => { $("#chatSection").scrollIntoView({ behavior: "smooth" }); setTimeout(() => input.focus(), 450); });
+ 
+  $("#attachButton").addEventListener("click", () => $("#fileInput").click());
+  $("#fileInput").addEventListener("change", (e) => { handleFiles([...e.target.files]); e.target.value = ""; });
+ 
+  $$("[data-action]").forEach((b) => b.addEventListener("click", () => {
+    const a = b.dataset.action;
+    if (a === "files") return $("#fileInput").click();
+    const prompts = { research: "Research mode: aaj ki top AI news summarise karo with sources", email: "Meri latest 5 unread emails summarise karo", calendar: "Aaj aur kal ka schedule dikhao" };
+    $("#chatSection").scrollIntoView({ behavior: "smooth" });
+    sendMessage(prompts[a]);
+  }));
+ 
+  $$("[data-nav]").forEach((b) => b.addEventListener("click", () => {
+    $$("[data-nav]").forEach((x) => x.classList.remove("active")); b.classList.add("active");
+    const t = b.dataset.nav;
+    if (t === "home") window.scrollTo({ top: 0, behavior: "smooth" });
+    if (t === "chat") { $("#chatSection").scrollIntoView({ behavior: "smooth" }); setTimeout(() => input.focus(), 450); }
+    if (t === "reminders") $("#remindersSection").scrollIntoView({ behavior: "smooth" });
+    if (t === "settings") openSheet("settingsSheet");
+  }));
+ 
+  $("#addReminderButton").addEventListener("click", () => openSheet("reminderSheet"));
+  $("#reminderForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    saveReminder({ title: $("#reminderTitle").value.trim(), date: new Date($("#reminderDate").value).toISOString() });
+    e.target.reset(); closeSheet("reminderSheet");
+  });
+ 
+  $$("[data-close-sheet]").forEach((b) => b.addEventListener("click", () => closeSheet(b.dataset.closeSheet)));
+  $$(".sheet").forEach((s) => s.addEventListener("click", (e) => { if (e.target === s) closeSheet(s.id); }));
+ 
+  // Settings
+  const vt = $("#voiceToggle"), ht = $("#hapticToggle"), ls = $("#languageSelect");
+  vt.classList.toggle("on", store.settings.voice); ht.classList.toggle("on", store.settings.haptic); ls.value = store.settings.language;
+  vt.addEventListener("click", () => { store.saveSettings({ voice: !store.settings.voice }); vt.classList.toggle("on", store.settings.voice); if (!store.settings.voice) voice.stopSpeaking(); });
+  ht.addEventListener("click", () => { store.saveSettings({ haptic: !store.settings.haptic }); ht.classList.toggle("on", store.settings.haptic); haptic(); });
+  ls.addEventListener("change", () => store.saveSettings({ language: ls.value }));
+ 
+  $("#googleConnect").addEventListener("click", () => {
+    if (store.google.connected) return toast("Already connected.");
+    window.location.href = api.googleAuthUrl();
+  });
+ 
+  $("#notificationButton").addEventListener("click", async () => {

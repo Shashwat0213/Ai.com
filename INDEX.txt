@@ -1,0 +1,32 @@
+NOVA AI Assistant — Copyable code segments
+
+Each source file is split into numbered .txt parts (up to 75 lines each).
+Join parts in order to reconstruct the original file. Actual project files are in ../nova/.
+
+public/index.html — 238 lines — public__index_html_part_01.txt, public__index_html_part_02.txt, public__index_html_part_03.txt, public__index_html_part_04.txt
+public/css/styles.css — 302 lines — public__css__styles_css_part_01.txt, public__css__styles_css_part_02.txt, public__css__styles_css_part_03.txt, public__css__styles_css_part_04.txt, public__css__styles_css_part_05.txt
+public/js/config.js — 18 lines — public__js__config_js_part_01.txt
+public/js/store.js — 67 lines — public__js__store_js_part_01.txt
+public/js/ui.js — 127 lines — public__js__ui_js_part_01.txt, public__js__ui_js_part_02.txt
+public/js/api.js — 74 lines — public__js__api_js_part_01.txt
+public/js/voice.js — 94 lines — public__js__voice_js_part_01.txt, public__js__voice_js_part_02.txt
+public/js/app.js — 261 lines — public__js__app_js_part_01.txt, public__js__app_js_part_02.txt, public__js__app_js_part_03.txt, public__js__app_js_part_04.txt
+public/manifest.webmanifest — 19 lines — public__manifest_webmanifest_part_01.txt
+public/sw.js — 39 lines — public__sw_js_part_01.txt
+server/index.js — 56 lines — server__index_js_part_01.txt
+server/middleware/rateLimit.js — 14 lines — server__middleware__rateLimit_js_part_01.txt
+server/services/ai.js — 64 lines — server__services__ai_js_part_01.txt
+server/services/search.js — 21 lines — server__services__search_js_part_01.txt
+server/services/elevenlabs.js — 20 lines — server__services__elevenlabs_js_part_01.txt
+server/services/google.js — 92 lines — server__services__google_js_part_01.txt, server__services__google_js_part_02.txt
+server/routes/chat.js — 58 lines — server__routes__chat_js_part_01.txt
+server/routes/research.js — 19 lines — server__routes__research_js_part_01.txt
+server/routes/voice.js — 16 lines — server__routes__voice_js_part_01.txt
+server/routes/files.js — 34 lines — server__routes__files_js_part_01.txt
+server/routes/google.js — 47 lines — server__routes__google_js_part_01.txt
+.env.example — 28 lines — _env_example_part_01.txt
+package.json — 24 lines — package_json_part_01.txt
+api/index.js — 3 lines — api__index_js_part_01.txt
+vercel.json — 23 lines — vercel_json_part_01.txt
+README.md — 81 lines — README_md_part_01.txt, README_md_part_02.txt
+.gitignore — 5 lines — gitignore_part_01.txt

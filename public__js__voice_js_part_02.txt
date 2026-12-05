@@ -1,0 +1,19 @@
+      u.rate = 1; u.pitch = 1;
+      u.onend = () => { orb.classList.remove("speaking"); onStateChange("Ready"); };
+      speechSynthesis.speak(u);
+    } else {
+      orb.classList.remove("speaking");
+      onStateChange("Ready");
+    }
+  }
+ 
+  function stopSpeaking() {
+    audio.pause();
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    orb.classList.remove("speaking");
+  }
+ 
+  orb.addEventListener("click", toggle);
+ 
+  return { toggle, speak, stopSpeaking, supported: Boolean(recognition) };
+}

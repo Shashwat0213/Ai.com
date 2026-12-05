@@ -1,0 +1,75 @@
+import { CONFIG } from "./config.js";
+import { store } from "./store.js";
+import { api } from "./api.js";
+import { createVoice } from "./voice.js";
+import {
+  $, $$, toast, setState, openSheet, closeSheet, confirmAction,
+  renderMessages, showTyping, hideTyping, renderReminders,
+  setupReveal, updateGreeting, updateNetwork
+} from "./ui.js";
+ 
+const input = $("#messageInput");
+let deferredInstall = null;
+ 
+const voice = createVoice({
+  settings: () => store.settings,
+  onStateChange: setState,
+  onTranscript: (text, error) => {
+    if (error) { toast(error); return; }
+    sendMessage(text);
+  }
+});
+ 
+/* ---------- Local fallback (offline or server down) ---------- */
+function localReply(message) {
+  const t = message.toLowerCase();
+  const now = new Date();
+  if (/(time|samay|kitne baje)/.test(t))
+    return `Abhi ${new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "2-digit" }).format(now)} hai.`;
+  if (/(date|tarikh|aaj kaun)/.test(t))
+    return `Aaj ${new Intl.DateTimeFormat("en-IN", { dateStyle: "full" }).format(now)} hai.`;
+  if (/(reminder|yaad dila)/.test(t)) { openSheet("reminderSheet"); return "Reminder panel khol diya hai."; }
+  if (!navigator.onLine)
+    return "Device offline hai. Reminders aur basic commands kaam karenge; AI answers connection aane par resume honge.";
+  return "Server se connect nahi ho paya. Thodi der baad dobara try karein.";
+}
+ 
+/* ---------- Reminder intent parser (local, instant) ---------- */
+function parseReminder(message) {
+  const m = message.match(/remind(?: me)?(?: to)? (.+?) (?:at|ko) (\d{1,2})(?::(\d{2}))?\s*(am|pm|baje)?/i);
+  if (!m) return null;
+  let hour = Number(m[2]);
+  const minute = Number(m[3] || 0);
+  const suffix = (m[4] || "").toLowerCase();
+  if (suffix === "pm" && hour < 12) hour += 12;
+  if (suffix === "am" && hour === 12) hour = 0;
+  const date = new Date();
+  date.setHours(hour, minute, 0, 0);
+  if (date < new Date()) date.setDate(date.getDate() + 1);
+  return { title: m[1].trim(), date: date.toISOString() };
+}
+ 
+/* ---------- Chat ---------- */
+async function sendMessage(custom) {
+  const text = (custom ?? input.value).trim();
+  if (!text) return;
+ 
+  haptic();
+  store.addMessage("user", text);
+  renderMessages(store.messages);
+  input.value = ""; input.style.height = "42px";
+  setState("Thinking");
+  showTyping();
+ 
+  const quick = parseReminder(text);
+  if (quick) {
+    hideTyping();
+    saveReminder(quick);
+    const reply = `Done. "${quick.title}" ka reminder ${new Date(quick.date).toLocaleString("en-IN")} par set hai.`;
+    store.addMessage("ai", reply); renderMessages(store.messages); setState("Ready"); voice.speak(reply);
+    return;
+  }
+ 
+  try {
+    const data = await api.chat({
+      message: text,

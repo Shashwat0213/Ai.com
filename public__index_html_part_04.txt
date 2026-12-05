@@ -1,0 +1,13 @@
+        <button class="btn-ghost" id="confirmNo" type="button">Cancel</button>
+        <button class="btn-primary" id="confirmYes" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+ 
+  <input class="hidden" id="fileInput" type="file" multiple accept=".pdf,.txt,.md,.csv,.json,image/*" />
+  <div class="toast" id="toast" role="status"></div>
+  <audio id="ttsAudio" class="hidden"></audio>
+ 
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

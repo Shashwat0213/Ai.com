@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07060f" />
+  <meta name="description" content="NOVA is your private, voice-first AI companion for research, email, calendar and files." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NOVA" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <title>NOVA | Personal AI</title>
+</head>
+ 
+<body>
+  <div class="aurora" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+ 
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><i></i></div>
+        <div>
+          <p class="brand-name">NOVA</p>
+          <p class="brand-sub">Personal intelligence</p>
+        </div>
+      </div>
+      <div class="chips">
+        <button class="chip" id="installButton" type="button">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Install
+        </button>
+        <div class="chip" id="networkChip">
+          <span class="dot" id="networkDot"></span>
+          <span id="networkText">Online</span>
+        </div>
+      </div>
+    </header>
+ 
+    <section class="hero reveal" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">Voice-first assistant</p>
+        <h1 class="hero-title" id="greeting">Good morning.<br />What shall we do?</h1>
+      </div>
+ 
+      <div class="orb-wrap">
+        <div class="orb-halo"></div>
+        <div class="orb-ring"></div>
+        <button class="orb" id="voiceOrb" type="button" aria-label="Start voice input">
+          <span class="orb-core"></span>
+        </button>
+        <div class="visualizer" id="visualizer" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+ 
+      <p class="voice-hint" id="voiceHint">Hold or tap the orb and <strong>speak</strong></p>
+    </section>
+ 
+    <section class="section reveal">
+      <div class="section-head">
+        <h2>Modules</h2>
+        <button type="button" id="focusChat">Open console</button>
+      </div>
+ 
+      <div class="module-grid">
+        <button class="module" data-action="research" type="button">

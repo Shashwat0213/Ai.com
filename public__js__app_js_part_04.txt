@@ -1,0 +1,36 @@
+    if (!("Notification" in window)) return toast("Notifications not supported.");
+    const p = await Notification.requestPermission();
+    toast(p === "granted" ? "Notifications enabled." : "Permission not granted.");
+  });
+ 
+  // Install
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; });
+  $("#installButton").addEventListener("click", async () => {
+    if (deferredInstall) { deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; return; }
+    toast("Browser menu → Add to Home screen");
+  });
+ 
+  window.addEventListener("online", updateNetwork);
+  window.addEventListener("offline", updateNetwork);
+}
+ 
+async function init() {
+  updateGreeting(); updateNetwork(); setupReveal();
+  renderMessages(store.messages);
+  renderReminders(store.reminders, deleteReminder);
+  store.reminders.forEach(scheduleReminder);
+  bind();
+ 
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }
+ 
+  const params = new URLSearchParams(location.search);
+  if (params.get("google") === "connected") { toast("Google Workspace connected."); history.replaceState({}, "", "/"); }
+ 
+  refreshGoogle();
+  const h = await api.health();
+  if (!h.ok) toast("Server offline: local mode active.");
+}
+ 
+init();

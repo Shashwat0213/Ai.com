@@ -1,0 +1,75 @@
+      history: store.historyForModel(),
+      language: store.settings.language,
+      googleConnected: store.google.connected
+    });
+ 
+    hideTyping();
+ 
+    if (data.pendingAction) {
+      const ok = await confirmAction(data.pendingAction.title, data.pendingAction.summary);
+      if (ok) {
+        const result = await api.googleAction(data.pendingAction.type, data.pendingAction.payload);
+        store.addMessage("ai", result.message || "Done.");
+      } else {
+        store.addMessage("ai", "Theek hai, action cancel kar diya.");
+      }
+    } else {
+      store.addMessage("ai", data.reply, { sources: data.sources || [] });
+    }
+ 
+    renderMessages(store.messages);
+    setState("Ready");
+    voice.speak(data.reply);
+  } catch (err) {
+    hideTyping();
+    const reply = localReply(text);
+    store.addMessage("ai", reply);
+    renderMessages(store.messages);
+    setState("Ready");
+    voice.speak(reply);
+  }
+}
+ 
+/* ---------- Reminders ---------- */
+function haptic(pattern = 20) {
+  if (store.settings.haptic && navigator.vibrate) navigator.vibrate(pattern);
+}
+ 
+function scheduleReminder(r) {
+  const delay = new Date(r.date).getTime() - Date.now();
+  if (delay <= 0 || delay > 2147483647) return;
+  setTimeout(async () => {
+    if (Notification.permission === "granted") {
+      const reg = await navigator.serviceWorker?.getRegistration();
+      if (reg) reg.showNotification("NOVA reminder", { body: r.title, icon: "/icons/icon-192.png", tag: r.id, vibrate: [100, 60, 100] });
+      else new Notification("NOVA reminder", { body: r.title });
+    }
+    toast(r.title);
+    voice.speak(`Reminder: ${r.title}`);
+    haptic([100, 60, 100]);
+  }, delay);
+}
+ 
+function saveReminder({ title, date }) {
+  const r = { id: crypto.randomUUID?.() || String(Date.now()), title, date, createdAt: Date.now() };
+  store.addReminder(r);
+  renderReminders(store.reminders, deleteReminder);
+  scheduleReminder(r);
+  toast("Reminder saved.");
+  haptic([30, 40, 30]);
+}
+ 
+function deleteReminder(id) {
+  store.removeReminder(id);
+  renderReminders(store.reminders, deleteReminder);
+  toast("Reminder deleted.");
+}
+ 
+/* ---------- Files ---------- */
+async function handleFiles(files) {
+  if (!files.length) return;
+  const names = files.map((f) => `${f.name} (${Math.ceil(f.size / 1024)} KB)`).join("\n");
+  store.addMessage("user", `Attached:\n${names}`);
+  renderMessages(store.messages);
+  setState("Analysing"); showTyping();
+  try {

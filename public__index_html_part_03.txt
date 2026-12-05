@@ -1,0 +1,75 @@
+    </footer>
+  </main>
+ 
+  <nav class="dock" aria-label="Main navigation">
+    <button class="dock-btn active" data-nav="home" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="dock-btn" data-nav="chat" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+      <span>Console</span>
+    </button>
+    <button class="dock-btn" data-nav="reminders" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>Reminders</span>
+    </button>
+    <button class="dock-btn" data-nav="settings" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+ 
+  <div class="sheet" id="reminderSheet">
+    <div class="sheet-card">
+      <div class="handle"></div>
+      <h2 class="sheet-title">New reminder</h2>
+      <p class="sheet-sub">NOVA will notify you on this device while notifications are allowed.</p>
+      <form class="form" id="reminderForm">
+        <label for="reminderTitle">Reminder</label>
+        <input class="field" id="reminderTitle" required placeholder="Call Rahul about the proposal" />
+        <label for="reminderDate">Date and time</label>
+        <input class="field" id="reminderDate" type="datetime-local" required />
+        <button class="btn-primary" type="submit">Save reminder</button>
+        <button class="btn-ghost" type="button" data-close-sheet="reminderSheet">Cancel</button>
+      </form>
+    </div>
+  </div>
+ 
+  <div class="sheet" id="settingsSheet">
+    <div class="sheet-card">
+      <div class="handle"></div>
+      <h2 class="sheet-title">Settings</h2>
+      <p class="sheet-sub">Preferences stay on this device.</p>
+ 
+      <div class="row">
+        <div><span>Voice replies</span><small>Read answers aloud (ElevenLabs when online)</small></div>
+        <button class="toggle on" id="voiceToggle" type="button" aria-label="Toggle voice replies"></button>
+      </div>
+      <div class="row">
+        <div><span>Haptics</span><small>Vibration feedback on Android</small></div>
+        <button class="toggle on" id="hapticToggle" type="button" aria-label="Toggle haptics"></button>
+      </div>
+      <div class="row">
+        <div><span>Language</span><small>Speech recognition and replies</small></div>
+        <select class="field compact" id="languageSelect">
+          <option value="hi-IN">Hindi / Hinglish</option>
+          <option value="en-IN">English (India)</option>
+          <option value="en-US">English (US)</option>
+        </select>
+      </div>
+      <div class="row">
+        <div><span>Google Workspace</span><small>Gmail, Calendar, Drive</small></div>
+        <button class="chip" id="googleConnect" type="button">Connect</button>
+      </div>
+ 
+      <button class="btn-primary block" id="notificationButton" type="button">Enable notifications</button>
+      <button class="btn-ghost block" type="button" data-close-sheet="settingsSheet">Close</button>
+    </div>
+  </div>
+ 
+  <div class="confirm" id="confirmBox">
+    <div class="confirm-card">
+      <p class="confirm-title" id="confirmTitle">Confirm action</p>
+      <p class="confirm-body" id="confirmBody"></p>
+      <div class="confirm-actions">

@@ -1,0 +1,8 @@
+NOVA AI Assistant code extracted from the supplied 50-page DOCX.
+
+1) Open nova/ for the reconstructed project file structure.
+2) Open COPYABLE_SEGMENTS/ for copy-friendly text chunks, in numbered order.
+3) Combine each file parts sequentially if copying manually.
+
+Note: icon-192.png and icon-512.png are referenced by the project but were not embedded as source code in the DOCX; add your own PNG icons.
+Check the source code and configure .env before deployment. Never publish real API keys.
