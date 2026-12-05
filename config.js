@@ -15,3 +15,4 @@ export const CONFIG = {
     voice: true,
     haptic: true,
     language: "hi-IN"
+ 
