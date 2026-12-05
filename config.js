@@ -23,4 +23,4 @@ export const CONFIG = {
         language: "hi-IN"
     }
 
-};
+}; 
