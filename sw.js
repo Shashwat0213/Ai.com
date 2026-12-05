@@ -111,4 +111,4 @@ self.addEventListener("notificationclick", (e) => {
         clients.openWindow("./#remindersSection")
     );
 
-});
+}); 
