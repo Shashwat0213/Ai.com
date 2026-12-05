@@ -1,7 +1,8 @@
-// Change API_BASE to your deployed server URL if the server is hosted separately.
-// Keep it "" when the frontend and /api are on the same Vercel project.
+// API_BASE: your deployed server URL, no trailing slash.
+// Example: "https://nova-api.onrender.com"
+// Local dev: "http://localhost:3000"
 export const CONFIG = {
-  API_BASE: "",
+  API_BASE: "https://nova-api.onrender.com",
   APP_NAME: "NOVA",
   MAX_HISTORY: 60,
   STORAGE_KEYS: {
@@ -14,5 +15,3 @@ export const CONFIG = {
     voice: true,
     haptic: true,
     language: "hi-IN"
-  }
-};
