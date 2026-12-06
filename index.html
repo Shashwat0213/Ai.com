@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,7 +20,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="styles.css?v=3" />
+<link rel="stylesheet" href="styles.css?v=4" />
 
 <title>NOVA | Personal AI</title>
 
@@ -66,7 +67,6 @@ html, body {
 </header>
 
 <section class="hero reveal" id="home">
-
     <div class="hero-copy">
         <p class="eyebrow">Voice-first assistant</p>
         <h1 class="hero-title" id="greeting">
@@ -91,22 +91,18 @@ html, body {
     <p class="voice-hint" id="voiceHint">
         Hold or tap the orb and <strong>speak</strong>
     </p>
-
 </section>
 
 <section class="section reveal">
-
     <div class="section-head">
         <h2>Modules</h2>
         <button type="button" id="focusChat">Open console</button>
     </div>
 
     <div class="module-grid">
-
         <button class="module" data-action="research" type="button">
             <span class="module-icon">
-                <svg viewBox="0 0 24 24" width="18" height="18"
-                fill="none" stroke="currentColor" stroke-width="2">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="7"/>
                     <path d="m20 20-3.5-3.5"/>
                 </svg>
@@ -117,8 +113,7 @@ html, body {
 
         <button class="module" data-action="email" type="button">
             <span class="module-icon">
-                <svg viewBox="0 0 24 24" width="18" height="18"
-                fill="none" stroke="currentColor" stroke-width="2">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="5" width="18" height="14" rx="2"/>
                     <path d="m3 7 9 6 9-6"/>
                 </svg>
@@ -129,8 +124,7 @@ html, body {
 
         <button class="module" data-action="calendar" type="button">
             <span class="module-icon">
-                <svg viewBox="0 0 24 24" width="18" height="18"
-                fill="none" stroke="currentColor" stroke-width="2">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="5" width="18" height="16" rx="2"/>
                     <path d="M3 10h18M8 3v4m8-4v4"/>
                 </svg>
@@ -141,8 +135,7 @@ html, body {
 
         <button class="module" data-action="files" type="button">
             <span class="module-icon">
-                <svg viewBox="0 0 24 24" width="18" height="18"
-                fill="none" stroke="currentColor" stroke-width="2">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
                     <path d="M14 3v5h5"/>
                 </svg>
@@ -150,21 +143,17 @@ html, body {
             <span class="module-title">Files</span>
             <span class="module-sub">Upload and analyse</span>
         </button>
-
     </div>
 </section>
 
 <section class="section reveal" id="chatSection">
-
     <div class="section-head">
         <h2>Console</h2>
         <button type="button" id="clearChat">Clear</button>
     </div>
 
     <div class="console" id="chatPanel">
-
         <div class="console-head">
-
             <div class="console-id">
                 <span class="pulse"></span>
                 <div>
@@ -176,45 +165,34 @@ html, body {
             <div class="google-status" id="googleStatus">
                 Google: not connected
             </div>
-
         </div>
 
         <div class="messages" id="messages" aria-live="polite"></div>
 
         <div class="composer">
-
-            <button class="icon-btn" id="attachButton"
-            type="button" aria-label="Attach file">
-                <svg viewBox="0 0 24 24" width="18" height="18"
-                fill="none" stroke="currentColor" stroke-width="2">
+            <button class="icon-btn" id="attachButton" type="button" aria-label="Attach file">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="m21 12-8.5 8.5a5 5 0 0 1-7-7L14 5a3 3 0 0 1 4.5 4.5L10 18a1.5 1.5 0 0 1-2-2l7.5-7.5"/>
                 </svg>
             </button>
 
-            <textarea id="messageInput" rows="1"
-            placeholder="Ask NOVA anything…"></textarea>
+            <textarea id="messageInput" rows="1" placeholder="Ask NOVA anything…"></textarea>
 
-            <button class="send-btn" id="sendButton"
-            type="button" aria-label="Send">
-                <svg viewBox="0 0 24 24" width="18" height="18"
-                fill="none" stroke="currentColor" stroke-width="2">
+            <button class="send-btn" id="sendButton" type="button" aria-label="Send">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M4 12 20 4l-4 16-4-7z"/>
                 </svg>
             </button>
-
         </div>
     </div>
 </section>
 
 <section class="section reveal" id="remindersSection">
-
     <div class="section-head">
         <h2>Reminders</h2>
         <button type="button" id="addReminderButton">Add</button>
     </div>
-
     <div class="reminder-list" id="reminderList"></div>
-
 </section>
 
 <footer class="foot reveal">
@@ -224,26 +202,22 @@ html, body {
 </main>
 
 <nav class="dock" aria-label="Main navigation">
-
     <button class="dock-btn active" data-nav="home" type="button">
-        <svg viewBox="0 0 24 24" width="20" height="20"
-        fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
             <path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
         </svg>
         <span>Home</span>
     </button>
 
     <button class="dock-btn" data-nav="chat" type="button">
-        <svg viewBox="0 0 24 24" width="20" height="20"
-        fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>
         </svg>
         <span>Console</span>
     </button>
 
     <button class="dock-btn" data-nav="reminders" type="button">
-        <svg viewBox="0 0 24 24" width="20" height="20"
-        fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="9"/>
             <path d="M12 7v5l3 2"/>
         </svg>
@@ -251,14 +225,12 @@ html, body {
     </button>
 
     <button class="dock-btn" data-nav="settings" type="button">
-        <svg viewBox="0 0 24 24" width="20" height="20"
-        fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15.8a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+            <path d="M19.4 15.8a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
         </svg>
         <span>Settings</span>
     </button>
-
 </nav>
 
 <div class="sheet" id="reminderSheet">
@@ -268,27 +240,20 @@ html, body {
         <p class="sheet-sub">NOVA will notify you on this device while notifications are allowed.</p>
 
         <form class="form" id="reminderForm">
-
             <label for="reminderTitle">Reminder</label>
-            <input class="field" id="reminderTitle" required
-            placeholder="Call Rahul about the proposal" />
+            <input class="field" id="reminderTitle" required placeholder="Call Rahul about the proposal" />
 
             <label for="reminderDate">Date and time</label>
-            <input class="field" id="reminderDate"
-            type="datetime-local" required />
+            <input class="field" id="reminderDate" type="datetime-local" required />
 
             <button class="btn-primary" type="submit">Save reminder</button>
-
-            <button class="btn-ghost" type="button"
-            data-close-sheet="reminderSheet">Cancel</button>
-
+            <button class="btn-ghost" type="button" data-close-sheet="reminderSheet">Cancel</button>
         </form>
     </div>
 </div>
 
 <div class="sheet" id="settingsSheet">
     <div class="sheet-card">
-
         <div class="handle"></div>
         <h2 class="sheet-title">Settings</h2>
         <p class="sheet-sub">Preferences stay on this device.</p>
@@ -298,8 +263,7 @@ html, body {
                 <span>Voice replies</span>
                 <small>Read answers aloud (ElevenLabs when online)</small>
             </div>
-            <button class="toggle on" id="voiceToggle"
-            type="button" aria-label="Toggle voice replies"></button>
+            <button class="toggle on" id="voiceToggle" type="button" aria-label="Toggle voice replies"></button>
         </div>
 
         <div class="row">
@@ -307,8 +271,7 @@ html, body {
                 <span>Haptics</span>
                 <small>Vibration feedback on Android</small>
             </div>
-            <button class="toggle on" id="hapticToggle"
-            type="button" aria-label="Toggle haptics"></button>
+            <button class="toggle on" id="hapticToggle" type="button" aria-label="Toggle haptics"></button>
         </div>
 
         <div class="row">
@@ -316,7 +279,6 @@ html, body {
                 <span>Language</span>
                 <small>Speech recognition and replies</small>
             </div>
-
             <select class="field compact" id="languageSelect">
                 <option value="hi-IN">Hindi / Hinglish</option>
                 <option value="en-IN">English (India)</option>
@@ -329,16 +291,11 @@ html, body {
                 <span>Google Workspace</span>
                 <small>Gmail, Calendar, Drive</small>
             </div>
-            <button class="chip" id="googleConnect"
-            type="button">Connect</button>
+            <button class="chip" id="googleConnect" type="button">Connect</button>
         </div>
 
-        <button class="btn-primary block" id="notificationButton"
-        type="button">Enable notifications</button>
-
-        <button class="btn-ghost block" type="button"
-        data-close-sheet="settingsSheet">Close</button>
-
+        <button class="btn-primary block" id="notificationButton" type="button">Enable notifications</button>
+        <button class="btn-ghost block" type="button" data-close-sheet="settingsSheet">Close</button>
     </div>
 </div>
 
@@ -348,22 +305,18 @@ html, body {
         <p class="confirm-body" id="confirmBody"></p>
 
         <div class="confirm-actions">
-            <button class="btn-ghost" id="confirmNo"
-            type="button">Cancel</button>
-
-            <button class="btn-primary" id="confirmYes"
-            type="button">Confirm</button>
+            <button class="btn-ghost" id="confirmNo" type="button">Cancel</button>
+            <button class="btn-primary" id="confirmYes" type="button">Confirm</button>
         </div>
     </div>
 </div>
 
-<input class="hidden" id="fileInput" type="file" multiple
-accept=".pdf,.txt,.md,.csv,.json,image/*" />
+<input class="hidden" id="fileInput" type="file" multiple accept=".pdf,.txt,.md,.csv,.json,image/*" />
 
 <div class="toast" id="toast" role="status"></div>
 <audio id="ttsAudio" class="hidden"></audio>
 
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 
 </body>
-</html> 
+</html>
