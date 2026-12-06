@@ -1,4 +1,5 @@
-const CACHE = "nova-shell-v3";
+
+const CACHE = "nova-shell-v4";
 
 const SHELL = [
 
@@ -111,4 +112,4 @@ self.addEventListener("notificationclick", (e) => {
         clients.openWindow("./#remindersSection")
     );
 
-}); 
+});
