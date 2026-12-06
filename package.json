@@ -3,13 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "NOVA: voice-first personal AI PWA with Node.js API server",
+  "description": "NOVA API server",
   "main": "server/index.js",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "node --watch server/index.js",
-    "start": "node server/index.js",
-    "check": "node --check server/index.js"
+    "start": "node server/index.js"
   },
   "dependencies": {
     "cookie-parser": "^1.4.7",
